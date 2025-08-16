@@ -1,0 +1,72 @@
+/* Make the page a flex container to center everything */
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Boards container: left and right spaced apart */
+.boards {
+  display: flex;
+  align-items: flex-start; /* align tops */
+  gap: 40px;               /* space between left and right columns */
+}
+
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 60px);
+  grid-gap: 5px;
+}
+
+.cell {
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+}
+
+/* Right column: 3x3 grid for preview boards */
+.right {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 20px; /* space between preview boards */
+  justify-content: center;
+}
+
+/* Each preview board wrapper */
+.rightBoard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Make preview boards smaller */
+.rightBoard .board {
+  grid-template-columns: repeat(3, 30px); /* half width */
+  grid-gap: 3px;
+}
+
+.rightBoard .cell {
+  width: 30px;
+  height: 30px;
+  font-size: 14px;
+}
+
+.highlight {
+  color: lightgreen; /* or any color you like */
+  font-weight: bold;
+}
+
+.modelMove {
+  border: 3px solid #3498db; /* blue border */
+  border-radius: 4px;
+}
+
+.highlightRight {
+  border: 5px solid #3498db; /* thicker blue border */
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: 0 0 10px 2px #3498db; /* glowing effect */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
